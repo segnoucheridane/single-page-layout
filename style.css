@@ -1,0 +1,462 @@
+
+    /* ============================================================
+       DESIGN TOKENS
+       Change these variables to retheme the whole page.
+    ============================================================ */
+    :root {
+      /* Colors */
+      --color-bg:        #f9f8f5;   /* page background */
+      --color-white:     #ffffff;   /* card / nav background */
+      --color-border:    #e5e2db;   /* lines and outlines */
+      --color-text:      #1a1917;   /* main text */
+      --color-text-soft: #7a776f;   /* captions, labels */
+      --color-accent:    #c2410c;   /* orange – buttons, highlights */
+
+      /* Font – system fonts, no download needed */
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+              Helvetica, Arial, sans-serif;
+
+      /* Sizes */
+      --nav-height:  64px;
+      --max-width:   1080px;
+      --border-radius: 10px;
+    }
+
+
+    /* ============================================================
+       RESET
+       Remove browser default spacing so everything starts clean.
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin:     0;
+      padding:    0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background:  var(--color-bg);
+      color:       var(--color-text);
+      line-height: 1.6;
+    }
+
+
+    /* ============================================================
+       UTILITY – reusable helpers
+    ============================================================ */
+
+    /* Centers content and limits width */
+    .container {
+      width:     100%;
+      max-width: var(--max-width);
+      margin:    0 auto;
+      padding:   0 28px;
+    }
+
+    /* Small uppercase label above headings */
+    .eyebrow {
+      display:        block;
+      font-size:      11px;
+      font-weight:    600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color:          var(--color-accent);
+      margin-bottom:  12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display:         inline-block;
+      padding:         11px 24px;
+      font-family:     var(--font);
+      font-size:       14px;
+      font-weight:     500;
+      border-radius:   6px;
+      text-decoration: none;
+      cursor:          pointer;
+      border:          none;
+      transition:      opacity 0.15s, transform 0.1s;
+    }
+    .btn:hover  { opacity: 0.85; }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color:      #ffffff;
+    }
+    .btn-outline {
+      background:  transparent;
+      color:       var(--color-text);
+      border:      1.5px solid var(--color-border);
+    }
+    .btn-outline:hover { border-color: var(--color-text-soft); }
+
+
+    /* ============================================================
+       NAVBAR
+       Fixed at top of page. Shows a shadow when page is scrolled.
+    ============================================================ */
+    .navbar {
+      position:      fixed;
+      top:  0;
+      left: 0;
+      right: 0;
+      z-index:       100;
+      height:        var(--nav-height);
+      background:    var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      transition:    box-shadow 0.2s;
+    }
+
+    /* Shadow added by JavaScript when user scrolls */
+    .navbar.is-scrolled {
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+    }
+
+    .navbar__inner {
+      height:          100%;
+      display:         flex;
+      align-items:     center;
+      justify-content: space-between;
+    }
+
+    /* Site logo text */
+    .navbar__logo {
+      font-size:       20px;
+      font-weight:     700;
+      color:           var(--color-text);
+      text-decoration: none;
+    }
+    .navbar__logo span { color: var(--color-accent); }
+
+    /* Desktop nav links */
+    .navbar__links {
+      display:     flex;
+      align-items: center;
+      gap:         32px;
+      list-style:  none;
+    }
+    .navbar__links a {
+      font-size:       14px;
+      font-weight:     500;
+      color:           var(--color-text-soft);
+      text-decoration: none;
+      padding-bottom:  2px;
+      border-bottom:   2px solid transparent;
+      transition:      color 0.15s, border-color 0.15s;
+    }
+    .navbar__links a:hover        { color: var(--color-text); }
+    .navbar__links a.is-active {
+      color:        var(--color-text);
+      border-color: var(--color-accent);
+    }
+
+    /* Hamburger button (visible only on mobile) */
+    .hamburger {
+      display:        none;
+      flex-direction: column;
+      gap:            5px;
+      background:     transparent;
+      border:         none;
+      cursor:         pointer;
+      padding:        4px;
+    }
+    .hamburger span {
+      display:          block;
+      width:            22px;
+      height:           2px;
+      background:       var(--color-text);
+      border-radius:    2px;
+      transition:       transform 0.25s, opacity 0.2s;
+      transform-origin: center;
+    }
+    /* Animate hamburger into an X when menu is open */
+    .hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.is-open span:nth-child(2) { opacity: 0; }
+    .hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile dropdown menu */
+    .mobile-menu {
+      display:       none; /* shown by JavaScript */
+      position:      fixed;
+      top:           var(--nav-height);
+      left:  0;
+      right: 0;
+      background:    var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      z-index:       99;
+    }
+    .mobile-menu a {
+      display:         block;
+      padding:         14px 28px;
+      font-size:       15px;
+      font-weight:     500;
+      color:           var(--color-text-soft);
+      text-decoration: none;
+      transition:      background 0.15s;
+    }
+    .mobile-menu a:hover    { background: var(--color-white); }
+    .mobile-menu a.is-active { color: var(--color-text); }
+    .mobile-menu .btn {
+      display:    block;
+      margin:     12px 28px 20px;
+      text-align: center;
+    }
+
+
+    /* ============================================================
+       SECTIONS
+       Each section has its own id for in-page navigation.
+    ============================================================ */
+
+    /* --- Hero section --- */
+    .section-hero {
+      min-height:     100vh;
+      display:        flex;
+      align-items:    center;
+      padding-top:    calc(var(--nav-height) + 48px);
+      padding-bottom: 80px;
+    }
+
+    .hero__title {
+      font-size:     clamp(40px, 6vw, 68px);
+      font-weight:   800;
+      line-height:   1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .hero__title em {
+      font-style: italic;
+      color:       var(--color-accent);
+    }
+
+    .hero__text {
+      font-size:   17px;
+      font-weight: 300;
+      color:       var(--color-text-soft);
+      max-width:   500px;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .hero__buttons {
+      display:  flex;
+      gap:      12px;
+      flex-wrap: wrap;
+    }
+
+    /* --- About section --- */
+    .section-about {
+      padding: 80px 0;
+      background: var(--color-white);
+      border-top:    1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    /* Two-column layout: text left, image right */
+    .about__grid {
+      display:               grid;
+      grid-template-columns: 1fr 1fr;
+      gap:                   64px;
+      align-items:           center;
+    }
+
+    .about__heading {
+      font-size:     clamp(28px, 4vw, 40px);
+      font-weight:   700;
+      line-height:   1.2;
+      margin-bottom: 16px;
+    }
+
+    .about__text {
+      font-size:   15px;
+      font-weight: 300;
+      color:       var(--color-text-soft);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    /* Placeholder box – replace with a real <img> */
+    .image-placeholder {
+      background:      var(--color-border);
+      border-radius:   var(--border-radius);
+      aspect-ratio:    4 / 3;
+      display:         flex;
+      align-items:     center;
+      justify-content: center;
+      font-size:       13px;
+      color:           var(--color-text-soft);
+    }
+
+    /* --- Services section --- */
+    .section-services {
+      padding: 80px 0;
+    }
+
+    .section-services h2 {
+      font-size:     clamp(28px, 4vw, 40px);
+      font-weight:   700;
+      margin-bottom: 40px;
+    }
+
+    /* Three equal columns */
+    .services__grid {
+      display:               grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:                   20px;
+    }
+
+    .service-card {
+      background:    var(--color-white);
+      border:        1px solid var(--color-border);
+      border-radius: var(--border-radius);
+      padding:       28px 24px;
+      transition:    border-color 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      border-color: var(--color-accent);
+      box-shadow:   0 4px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    /* Small colored square icon – no image needed */
+    .service-card__icon {
+      width:         32px;
+      height:        32px;
+      background:    var(--color-accent);
+      border-radius: 6px;
+      opacity:       0.15;
+      margin-bottom: 16px;
+    }
+
+    .service-card__title {
+      font-size:     16px;
+      font-weight:   600;
+      margin-bottom: 8px;
+    }
+    .service-card__text {
+      font-size:   14px;
+      font-weight: 300;
+      color:       var(--color-text-soft);
+      line-height: 1.7;
+    }
+
+    /* --- Contact section --- */
+    .section-contact {
+      padding:       80px 0;
+      background:    var(--color-white);
+      border-top:    1px solid var(--color-border);
+      text-align:    center;
+    }
+
+    .section-contact h2 {
+      font-size:     clamp(28px, 4vw, 40px);
+      font-weight:   700;
+      margin-bottom: 12px;
+    }
+
+    .section-contact p {
+      font-size:     16px;
+      color:         var(--color-text-soft);
+      max-width:     440px;
+      margin:        0 auto 28px;
+      line-height:   1.7;
+    }
+
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--color-text);
+      color:      #ffffff;
+      padding:    48px 0 28px;
+    }
+
+    .footer__top {
+      display:               grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap:                   48px;
+      padding-bottom:        40px;
+      border-bottom:         1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer__logo {
+      font-size:     20px;
+      font-weight:   700;
+      margin-bottom: 8px;
+    }
+    .footer__logo span { color: var(--color-accent); }
+
+    .footer__tagline {
+      font-size:   14px;
+      font-weight: 300;
+      color:       rgba(255, 255, 255, 0.4);
+      max-width:   200px;
+      line-height: 1.65;
+    }
+
+    .footer__col-title {
+      font-size:      11px;
+      font-weight:    600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color:          rgba(255, 255, 255, 0.35);
+      margin-bottom:  14px;
+    }
+
+    .footer__links {
+      list-style: none;
+      display:    flex;
+      flex-direction: column;
+      gap:        10px;
+    }
+    .footer__links a {
+      font-size:       14px;
+      font-weight:     300;
+      color:           rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      transition:      color 0.15s;
+    }
+    .footer__links a:hover { color: #ffffff; }
+
+    .footer__bottom {
+      display:         flex;
+      justify-content: space-between;
+      align-items:     center;
+      padding-top:     24px;
+      flex-wrap:       wrap;
+      gap:             10px;
+    }
+
+    .footer__copyright {
+      font-size:   13px;
+      font-weight: 300;
+      color:       rgba(255, 255, 255, 0.3);
+    }
+
+
+    /* ============================================================
+       RESPONSIVE
+       Adjust layout for tablets (768px) and phones (480px).
+    ============================================================ */
+    @media (max-width: 768px) {
+      /* Hide desktop nav, show hamburger */
+      .navbar__links,
+      .navbar__cta   { display: none; }
+      .hamburger     { display: flex; }
+
+      /* Stack columns to single column */
+      .about__grid,
+      .services__grid { grid-template-columns: 1fr; gap: 28px; }
+
+      .footer__top    { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 480px) {
+      .container          { padding: 0 20px; }
+      .hero__buttons      { flex-direction: column; }
+      .hero__buttons .btn { text-align: center; }
+    }
+  

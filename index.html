@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Single Page Layout</title>
+
+ 
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+
+        <!-- Logo -->
+        <a href="#hero" class="navbar__logo">Studio<span>.</span></a>
+
+        <!-- Desktop links -->
+        <ul class="navbar__links">
+          <li><a href="#hero"     class="is-active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Desktop CTA button -->
+        <a href="#contact" class="btn btn-primary navbar__cta">Get in touch</a>
+
+        <!-- Hamburger (mobile only) -->
+        <button class="hamburger" id="hamburger"
+                aria-label="Toggle menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu (shown when hamburger is clicked) -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#hero"     class="is-active">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-primary">Get in touch</a>
+  </div>
+
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main>
+
+    <!-- Hero -->
+    <section class="section-hero" id="hero">
+      <div class="container">
+        <span class="eyebrow">Welcome</span>
+        <h1 class="hero__title">
+          We design<br />
+          <em>with purpose.</em>
+        </h1>
+        <p class="hero__text">
+          A creative studio building digital experiences that are
+          fast, accessible, and genuinely useful.
+        </p>
+        <div class="hero__buttons">
+          <a href="#services" class="btn btn-primary">Our services</a>
+          <a href="#about"    class="btn btn-outline">About us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section-about" id="about">
+      <div class="container">
+        <div class="about__grid">
+
+          <div>
+            <span class="eyebrow">About us</span>
+            <h2 class="about__heading">Built from the ground up.</h2>
+            <p class="about__text">
+              Replace this paragraph with your own story —
+              where you started, what problem you are solving,
+              and where you are headed.
+            </p>
+            <a href="#services" class="btn btn-primary">See what we do</a>
+          </div>
+
+          <!-- Replace this div with a real <img src="..." alt="..."> -->
+          <div class="image-placeholder">Your image here</div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section-services" id="services">
+      <div class="container">
+        <span class="eyebrow">What we offer</span>
+        <h2>Our services</h2>
+        <div class="services__grid">
+
+          <div class="service-card">
+            <div class="service-card__icon"></div>
+            <h3 class="service-card__title">Service One</h3>
+            <p class="service-card__text">
+              Describe this service here. Who is it for and what problem does it solve?
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__icon"></div>
+            <h3 class="service-card__title">Service Two</h3>
+            <p class="service-card__text">
+              Describe this service here. Who is it for and what problem does it solve?
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__icon"></div>
+            <h3 class="service-card__title">Service Three</h3>
+            <p class="service-card__text">
+              Describe this service here. Who is it for and what problem does it solve?
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section-contact" id="contact">
+      <div class="container">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Ready to start?</h2>
+        <p>
+          Have a project in mind? Send us a message and we will
+          get back to you within 24 hours.
+        </p>
+        <a href="mailto:hello@example.com" class="btn btn-primary">
+          Send an email
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer__top">
+
+        <!-- Brand column -->
+        <div>
+          <p class="footer__logo">Studio<span>.</span></p>
+          <p class="footer__tagline">Building things that matter.</p>
+        </div>
+
+        <!-- Page links -->
+        <div>
+          <p class="footer__col-title">Pages</p>
+          <ul class="footer__links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Social links -->
+        <div>
+          <p class="footer__col-title">Connect</p>
+          <ul class="footer__links">
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Twitter</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2025 Studio. All rights reserved.</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+ 
+  <script src="script.js"></script>
+
+</body>
+</html>
